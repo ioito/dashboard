@@ -150,6 +150,14 @@
           <llm-eval-timeout-field v-model="form.max_duration_seconds" />
           <template v-slot:extra>{{ $t('aice.llm_eval.create.max_duration_seconds_help') }}</template>
         </a-form-model-item>
+        <a-form-model-item :label="$t('aice.llm_eval.quantization')">
+          <a-input v-model="form.quantization" :placeholder="'BF16 / FP8 / Q4_K_M'" />
+          <template v-slot:extra>{{ $t('aice.llm_eval.create.quantization_help') }}</template>
+        </a-form-model-item>
+        <a-form-model-item :label="$t('aice.llm_eval.model_spec_id')">
+          <a-input v-model="form.model_spec_id" />
+          <template v-slot:extra>{{ $t('aice.llm_eval.create.model_spec_id_help') }}</template>
+        </a-form-model-item>
       </a-form-model>
     </page-body>
     <page-footer>
@@ -202,6 +210,8 @@ export default {
         eval_mode: 'smoke',
         custom_limit: EVAL_CUSTOM_LIMIT_DEFAULT,
         max_duration_seconds: EVAL_DEFAULTS.max_duration_seconds,
+        quantization: '',
+        model_spec_id: '',
       },
       rules: {
         name: [{ required: true, validator: this.$validate('resourceName') }],
@@ -436,6 +446,10 @@ export default {
       if (Object.keys(datasetArgs).length) {
         payload.dataset_args = JSON.stringify(datasetArgs)
       }
+      const quantization = (this.form.quantization || '').trim()
+      if (quantization) payload.quantization = quantization
+      const modelSpecId = (this.form.model_spec_id || '').trim()
+      if (modelSpecId) payload.model_spec_id = modelSpecId
       if (this.form.target_type === 'external') {
         payload.target_url = this.form.target_url.trim()
         payload.model = this.form.model.trim()

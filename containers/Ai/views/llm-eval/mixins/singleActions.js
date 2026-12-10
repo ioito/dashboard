@@ -13,6 +13,15 @@ export default {
         }),
       },
       {
+        label: this.$t('aice.llm_eval.gate'),
+        permission: 'llm_eval_tasks_perform_gate',
+        action: obj => this.handleGate(obj),
+        meta: obj => ({
+          validate: obj.state === 'completed',
+          tooltip: obj.state === 'completed' ? '' : this.$t('aice.llm_eval.gate.requires_completed'),
+        }),
+      },
+      {
         label: this.$t('aice.llm_eval.stop'),
         permission: 'llm_eval_tasks_perform_stop',
         action: obj => this.handleStop(obj),
@@ -75,6 +84,13 @@ export default {
         data: [obj],
         columns: this.columns,
         onManager: this.onManager,
+      })
+    },
+    handleGate (obj) {
+      this.createDialog('LlmEvalGateDialog', {
+        vm: this,
+        data: [obj],
+        columns: this.columns,
       })
     },
     async handleViewLog (obj) {

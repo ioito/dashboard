@@ -64,6 +64,16 @@ export default {
           formatter: ({ row }) => row.model || '-',
         },
         {
+          field: 'quantization',
+          title: this.$t('aice.llm_eval.quantization'),
+          formatter: ({ row }) => this.parseTargetSnapshot(row.target_snapshot).quantization || '-',
+        },
+        {
+          field: 'model_spec_id',
+          title: this.$t('aice.llm_eval.model_spec_id'),
+          formatter: ({ row }) => this.parseTargetSnapshot(row.target_snapshot).model_spec_id || '-',
+        },
+        {
           field: 'target_url',
           title: this.$t('aice.llm_eval.target_url'),
           formatter: ({ row }) => row.target_url || '-',
@@ -220,6 +230,16 @@ export default {
       if (Number.isNaN(val) || val <= 0) return '-'
       if (val < 1) return `${(val * 1000).toFixed(0)} ms`
       return `${val.toFixed(2)} s`
+    },
+    parseTargetSnapshot (raw) {
+      if (!raw) return {}
+      if (typeof raw === 'object') return raw
+      try {
+        const parsed = JSON.parse(raw)
+        return parsed && typeof parsed === 'object' ? parsed : {}
+      } catch (e) {
+        return {}
+      }
     },
     formatEvalMode (limit) {
       return formatEvalModeLabel(limit, this.$t.bind(this), this.$te.bind(this))

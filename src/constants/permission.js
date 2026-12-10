@@ -1649,6 +1649,7 @@ export const PERMISSION = {
   llm_eval_tasks_delete: ['llm', 'llm_eval_tasks', 'delete'],
   llm_eval_tasks_perform_stop: ['llm', 'llm_eval_tasks', 'perform', 'stop'],
   llm_eval_tasks_perform_retry: ['llm', 'llm_eval_tasks', 'perform', 'retry'],
+  llm_eval_tasks_perform_gate: ['llm', 'llm_eval_tasks', 'perform', 'gate'],
 
   billing_resource_checks_list: ['compute', 'billing_resource_checks', 'list'],
 
